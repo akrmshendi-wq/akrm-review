@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AKRM · Review</title>
+<style>
+  *{box-sizing:border-box}
+  :root{color-scheme:dark}
+  body{
+    margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;
+    font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:#f8f8ff;
+    background:
+      radial-gradient(ellipse at 15% 15%,rgba(106,91,255,.25),transparent 38%),
+      radial-gradient(ellipse at 85% 85%,rgba(0,211,190,.14),transparent 35%),
+      #090b13;
+    overflow-x:hidden
+  }
+  .glow{position:fixed;width:280px;height:280px;border-radius:50%;filter:blur(90px);opacity:.2;pointer-events:none}
+  .glow.one{background:#7568ff;top:-100px;right:-70px}
+  .glow.two{background:#00d6c3;bottom:-130px;left:-90px}
+  .card{
+    position:relative;width:min(100%,510px);padding:clamp(25px,6vw,42px);
+    border:1px solid rgba(255,255,255,.12);border-radius:28px;
+    background:linear-gradient(145deg,rgba(30,34,55,.96),rgba(17,20,34,.97));
+    box-shadow:0 28px 90px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.08);
+    animation:appear .7s cubic-bezier(.2,.8,.2,1) both
+  }
+  @keyframes appear{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
+  .tag{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:99px;
+    background:rgba(125,115,255,.13);border:1px solid rgba(150,140,255,.25);
+    color:#c7c1ff;font-size:11px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}
+  .dot{width:7px;height:7px;border-radius:50%;background:#8c80ff;box-shadow:0 0 12px #8c80ff}
+  h1{font-size:clamp(38px,9vw,54px);letter-spacing:-2px;line-height:1;margin:20px 0 8px}
+  .subtitle{margin:0;color:#aab0c7;font-size:15px}
+  .divider{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);margin:26px 0}
+  .section-title{font-size:14px;font-weight:750;margin:0 0 13px;color:#f1f2ff}
+  .stars{display:flex;justify-content:center;gap:clamp(5px,2vw,13px);margin:13px 0 7px}
+  .star{border:0;background:none;padding:2px;color:#62677d;font-size:clamp(39px,10vw,53px);line-height:1;cursor:pointer;
+    transition:transform .18s,color .18s,filter .18s;animation:twinkle 2.2s ease-in-out infinite}
+  .star:nth-child(2){animation-delay:.15s}.star:nth-child(3){animation-delay:.3s}
+  .star:nth-child(4){animation-delay:.45s}.star:nth-child(5){animation-delay:.6s}
+  @keyframes twinkle{0%,100%{filter:drop-shadow(0 0 0 transparent);opacity:.82}50%{filter:drop-shadow(0 0 9px rgba(255,204,82,.35));opacity:1}}
+  .star:hover{transform:translateY(-5px) scale(1.13)}
+  .star.active{color:#ffca58;filter:drop-shadow(0 0 10px rgba(255,190,65,.35))}
+  .rating-label{height:22px;text-align:center;color:#ffc95d;font-size:13px;font-weight:650}
+  .field{margin-top:19px}
+  label{display:block;font-size:13px;font-weight:700;margin-bottom:9px;color:#e8eaff}
+  .field small{display:block;color:#929ab4;font-size:12px;font-weight:400;margin-top:4px}
+  textarea{width:100%;min-height:91px;resize:vertical;border-radius:15px;padding:14px 15px;
+    color:#f8f8ff;background:rgba(7,10,20,.48);border:1px solid rgba(255,255,255,.12);
+    outline:none;font:inherit;font-size:14px;line-height:1.5;transition:border-color .2s,box-shadow .2s}
+  textarea::placeholder{color:#717992}
+  textarea:focus{border-color:#8b80ff;box-shadow:0 0 0 3px rgba(139,128,255,.13)}
+  .submit{width:100%;margin-top:24px;border:0;border-radius:15px;padding:15px 18px;
+    color:white;font-size:15px;font-weight:800;letter-spacing:.2px;cursor:pointer;
+    background:linear-gradient(100deg,#7568ff,#5a8cff);box-shadow:0 10px 28px rgba(102,103,255,.25);
+    transition:transform .18s,filter .18s,opacity .18s}
+  .submit:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.1)}
+  .submit:active:not(:disabled){transform:scale(.985)}
+  .submit:disabled{opacity:.45;cursor:not-allowed}
+  .foot{text-align:center;color:#777f99;font-size:11px;margin:17px 0 0}
+  .success{display:none;text-align:center;padding:12px 0 2px;animation:appear .45s ease both}
+  .success.show{display:block}
+  .success-icon{font-size:42px;animation:pop .55s cubic-bezier(.2,1.5,.5,1) both}
+  @keyframes pop{from{transform:scale(0) rotate(-25deg)}to{transform:scale(1) rotate(0)}}
+  .success h2{margin:10px 0 6px;font-size:25px}
+  .success p{margin:0;color:#aab0c7;font-size:14px;line-height:1.5}
+  .confetti{position:fixed;top:-15px;width:8px;height:13px;border-radius:2px;pointer-events:none;z-index:5;animation:fall 1.8s ease-in forwards}
+  @keyframes fall{to{transform:translate(var(--drift),110vh) rotate(760deg);opacity:0}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="glow one"></div><div class="glow two"></div>
+<main class="card">
+  <div class="tag"><span class="dot"></span> DEINE MEINUNG ZÄHLT</div>
+  <h1>Review<span style="color:#9187ff">.</span></h1>
+  <p class="subtitle">Wie findest du AKRM? Gib ehrliches Feedback!</p>
+  <div class="divider"></div>
+  <form id="reviewForm" action="https://formspree.io/f/maejapvo" method="POST">
+    <input type="hidden" name="rating" id="ratingValue">
+    <p class="section-title">Wie viele Sterne bekommt AKRM?</p>
+    <div class="stars" role="group" aria-label="Sternebewertung">
+      <button class="star" type="button" data-value="1" aria-label="1 Stern">★</button>
+      <button class="star" type="button" data-value="2" aria-label="2 Sterne">★</button>
+      <button class="star" type="button" data-value="3" aria-label="3 Sterne">★</button>
+      <button class="star" type="button" data-value="4" aria-label="4 Sterne">★</button>
+      <button class="star" type="button" data-value="5" aria-label="5 Sterne">★</button>
+    </div>
+    <div class="rating-label" id="ratingLabel">Tippe auf die Sterne</div>
+    <div class="field">
+      <label for="likes">Was gefällt dir an AKRM? <small>Was mache ich gut?</small></label>
+      <textarea id="likes" name="likes" placeholder="Schreib hier, was dir gefällt ..."></textarea>
+    </div>
+    <div class="field">
+      <label for="improve">Was kann ich besser machen? <small>Deine Tipps und Verbesserungsvorschläge</small></label>
+      <textarea id="improve" name="improve" placeholder="Was könnte ich verbessern? ..."></textarea>
+    </div>
+    <button class="submit" id="submit" type="submit" disabled>Review abschicken&nbsp; ↗</button>
+    <p class="foot">Danke, dass du dir kurz Zeit nimmst ✦</p>
+  </form>
+  <section class="success" id="success" aria-live="polite">
+    <div class="success-icon">🎉</div>
+    <h2>Danke für dein Review!</h2>
+    <p>Dein Feedback ist angekommen.<br>AKRM weiß deine Meinung zu schätzen.</p>
+  </section>
+</main>
+<script>
+  let rating = 0;
+  const stars = [...document.querySelectorAll('.star')];
+  const label = document.getElementById('ratingLabel');
+  const submit = document.getElementById('submit');
+  const form = document.getElementById('reviewForm');
+  const ratingValue = document.getElementById('ratingValue');
+  const labels = ['','Nicht so gut','Geht besser','Ganz okay','Sehr gut','Legendär!'];
+  stars.forEach(star => star.addEventListener('click', () => {
+    rating = Number(star.dataset.value);
+    stars.forEach((s,i) => {
+      s.classList.toggle('active', i < rating);
+      s.setAttribute('aria-pressed', String(i < rating));
+    });
+    label.textContent = `${rating} / 5 – ${labels[rating]}`;
+    ratingValue.value = `${rating} / 5`;
+    submit.disabled = false;
+  }));
+  function celebrate(){
+    const colors = ['#ffc95d','#9187ff','#63e6d2','#ffffff','#ff83b7'];
+    for(let i=0;i<42;i++){
+      const piece=document.createElement('i');
+      piece.className='confetti';
+      piece.style.left=Math.random()*100+'vw';
+      piece.style.background=colors[i%colors.length];
+      piece.style.setProperty('--drift',(Math.random()*180-90)+'px');
+      piece.style.animationDelay=(Math.random()*.35)+'s';
+      document.body.appendChild(piece);
+      setTimeout(()=>piece.remove(),2400);
+    }
+  }
+  form.addEventListener('submit', async e=>{
+    e.preventDefault();
+    if(!rating)return;
+    submit.disabled = true;
+    submit.textContent = 'Wird gesendet ...';
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (!response.ok) throw new Error('Übermittlung fehlgeschlagen');
+      form.style.display='none';
+      document.getElementById('success').classList.add('show');
+      celebrate();
+    } catch (error) {
+      submit.disabled = false;
+      submit.textContent = 'Nochmal versuchen ↗';
+      alert('Dein Review konnte gerade nicht gesendet werden. Bitte versuche es erneut.');
+    }
+  });
+</script>
+</body>
+</html>
